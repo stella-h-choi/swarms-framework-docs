@@ -663,6 +663,8 @@ except NetworkConnectionError as e:
 
 Other provider errors, such as authentication or bad-request failures, reach you as exceptions from the library swarms makes model calls through, RouteHub or litellm.
 
+If the provider answers without any choices, for example because it filtered the prompt, `run()` and `arun()` raise a `ValueError` that names the model and includes the provider's response. With `return_all=True` you get that response back instead.
+
 `LiteLLMException` has been removed. Nothing in the framework raised it, so an `except LiteLLMException` handler never ran for a framework error.
 
 <Note>
